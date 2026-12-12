@@ -33,7 +33,7 @@ h1{font:italic 1000 clamp(20px,3vw,34px)/1 Arial;letter-spacing:-1.5px;margin:0;
 h1 img{width:1.1em;margin-right:8px}
 span{color:#ffc322}
 b{font-size:clamp(10px,1.9vw,13px);letter-spacing:1.6px;text-transform:uppercase}
-video{display:block;width:100%;aspect-ratio:16/9;background:black;border-radius:7px;box-shadow:0 8px 32px #0006}
+section{position:relative}button{position:absolute;inset:0;cursor:pointer;background:none;border:none;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5%;color:white}button[hidden]{display:none}button strong{font:800 clamp(11px,1.6vw,16px) Arial,sans-serif;color:#15171a;background:#ffc322;display:flex;gap:8px;align-items:center;padding:.65em 1.1em;border-radius:5px}button:hover strong{background:white}video{display:block;width:100%;aspect-ratio:16/9;background:black;border-radius:7px;box-shadow:0 8px 32px #0006}
 a{font-size:16px;font-weight:900;background:#ffc322;color:#141719;text-decoration:none;padding:16px 23px;border-radius:6px;text-transform:uppercase;white-space:nowrap}
 a:hover{background:#ffda60}
 p{font-size:15px;color:#dedede;margin:0;line-height:1.45}
@@ -42,6 +42,14 @@ p{font-size:15px;color:#dedede;margin:0;line-height:1.45}
 </style></head>
 <body><main>
 <header><h1><img src="../mark.svg" alt="">BLAST<span>YARD</span></h1><b>Launch trailer</b></header>
-<video playsinline controls preload="none" poster="../cover.jpg" aria-label="Blastyard launch trailer. A player changes one charge and improves a 93 percent result to 100 percent. Music and game sounds only." src="Blastyard.mp4"></video>
+<section><video playsinline controls preload="none" poster="../cover.jpg" aria-label="Blastyard launch trailer. A player changes one charge and improves a 93 percent result to 100 percent. Music and game sounds only." src="Blastyard.mp4"></video>
+<button aria-label="Play trailer" hidden><strong>▶ WATCH TRAILER · 0:21</strong></button></section>
+<script>
+const clip=document.querySelector('video'), start=document.querySelector('button')
+clip.controls=false
+start.hidden=false
+start.onclick=()=>{start.hidden=true;clip.controls=true;clip.play().catch(()=>{clip.controls=true})}
+clip.onended=()=>{clip.controls=false;start.hidden=false;clip.load()}
+</script>
 <footer><p>12 stages. 36 stars. How far can you get?</p><a href="../">Play free <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></footer>
 </main></body></html>
